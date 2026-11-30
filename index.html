@@ -474,18 +474,26 @@ async function checkGenieTrial() {
   const user = currentGenieUser();
 
   if (user && window.GenieRevenueCat) {
-    await window.GenieRevenueCat.identify(user.uid);
+    try {
+      await window.GenieRevenueCat.identify(user.uid);
+    } catch (error) {
+      console.warn("RevenueCat prijava nije uspela:", error);
+    }
   }
 
   const trial = await getOrCreateGenieTrial();
 
   if (!trial.active) {
     if (user && window.GenieRevenueCat) {
-      const hasSubscription =
-        await window.GenieRevenueCat.hasActivePro(user.uid);
+      try {
+        const hasSubscription =
+          await window.GenieRevenueCat.hasActivePro(user.uid);
 
-      if (hasSubscription) {
-        return true;
+        if (hasSubscription) {
+          return true;
+        }
+      } catch (error) {
+        console.warn("Provera Genie Pro licence nije uspela:", error);
       }
     }
 
