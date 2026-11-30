@@ -270,6 +270,43 @@ const GENIE_EXTRA_TRANSLATIONS = {
   "Tidigare löneperioder",
   "Previous salary periods"
 ],
+
+  "Genie Pro – godišnja pretplata": [
+    "Genie Pro – årsabonnemang",
+    "Genie Pro – annual subscription"
+  ],
+  "Vaš besplatni probni period od 60 dana je istekao.": [
+    "Din kostnadsfria provperiod på 60 dagar har löpt ut.",
+    "Your free 60-day trial has expired."
+  ],
+  "Nastavite korišćenje Genija uz godišnju pretplatu.": [
+    "Fortsätt använda Genie med ett årsabonnemang.",
+    "Continue using Genie with an annual subscription."
+  ],
+  "Učitavanje godišnje ponude...": [
+    "Laddar årserbjudandet...",
+    "Loading annual offer..."
+  ],
+  "Nastavi uz Genie Pro": [
+    "Fortsätt med Genie Pro",
+    "Continue with Genie Pro"
+  ],
+  "Vrati kupovinu": [
+    "Återställ köp",
+    "Restore purchases"
+  ],
+  "Godišnja ponuda trenutno nije dostupna.": [
+    "Årsabonnemanget är inte tillgängligt just nu.",
+    "The annual offer is currently unavailable."
+  ],
+  "Kupovina je uspešno završena.": [
+    "Köpet har slutförts.",
+    "Purchase completed successfully."
+  ],
+  "Nije pronađena aktivna pretplata.": [
+    "Ingen aktiv prenumeration hittades.",
+    "No active subscription was found."
+  ]
   
 };
 
