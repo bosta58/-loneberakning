@@ -556,6 +556,23 @@
 
     if (window.GenieRevenueCat) {
       genieSubscriptionPanel.hidden = false;
+
+      try {
+        const offer =
+          await window.GenieRevenueCat.getAnnualOffer(user.uid);
+
+        if (offer && offer.price) {
+          genieAnnualPrice.textContent = offer.price;
+        } else {
+          genieAnnualPrice.textContent =
+            "Godišnja ponuda trenutno nije dostupna.";
+        }
+      } catch (error) {
+        console.warn("Učitavanje godišnje ponude nije uspelo:", error);
+
+        genieAnnualPrice.textContent =
+          "Godišnja ponuda trenutno nije dostupna.";
+      }
     }
 
     return false;
