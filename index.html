@@ -471,9 +471,24 @@
     const connectionMessage = document.getElementById("connectionMessage");
     const logoutButton = document.getElementById("genieLogoutButton");
 async function checkGenieTrial() {
+  const user = currentGenieUser();
+
+  if (user && window.GenieRevenueCat) {
+    await window.GenieRevenueCat.identify(user.uid);
+  }
+
   const trial = await getOrCreateGenieTrial();
 
   if (!trial.active) {
+    if (user && window.GenieRevenueCat) {
+      const hasSubscription =
+        await window.GenieRevenueCat.hasActivePro(user.uid);
+
+      if (hasSubscription) {
+        return true;
+      }
+    }
+
     message.textContent =
       "Probni period od 60 dana je istekao. Izaberite da li želite da nastavite sa Genie.";
 
