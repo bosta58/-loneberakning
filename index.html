@@ -523,6 +523,8 @@
     async function checkGenieTrial() {
   const user = currentGenieUser();
 
+  genieSubscriptionPanel.hidden = true;
+
   if (user && window.GenieRevenueCat) {
     try {
       await window.GenieRevenueCat.identify(user.uid);
@@ -551,6 +553,11 @@
       "Probni period od 60 dana je istekao. Izaberite da li želite da nastavite sa Genie.";
 
     hideConnectionPanels();
+
+    if (window.GenieRevenueCat) {
+      genieSubscriptionPanel.hidden = false;
+    }
+
     return false;
   }
 
