@@ -897,7 +897,13 @@ message.textContent = "Uspešna prijava.";
     logoutButton.addEventListener("click", async () => {
       try {
         await signOutGenie();
-
+        if (window.GenieRevenueCat) {
+  try {
+    await window.GenieRevenueCat.logout();
+  } catch (error) {
+    console.warn("RevenueCat odjava nije uspela:", error);
+  }
+}
         activeUser = null;
         selectedRole = "";
         hideConnectionPanels();
