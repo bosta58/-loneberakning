@@ -506,7 +506,21 @@
 
     const connectionMessage = document.getElementById("connectionMessage");
     const logoutButton = document.getElementById("genieLogoutButton");
-async function checkGenieTrial() {
+    const genieSubscriptionPanel =
+  document.getElementById("genieSubscriptionPanel");
+
+     const genieAnnualPrice =
+  document.getElementById("genieAnnualPrice");
+
+     const geniePurchaseButton =
+  document.getElementById("geniePurchaseButton");
+
+     const genieRestoreButton =
+  document.getElementById("genieRestoreButton");
+
+     const genieSubscriptionMessage =
+  document.getElementById("genieSubscriptionMessage");
+    async function checkGenieTrial() {
   const user = currentGenieUser();
 
   if (user && window.GenieRevenueCat) {
