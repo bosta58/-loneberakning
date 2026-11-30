@@ -580,6 +580,37 @@
 
   return true;
 }
+
+geniePurchaseButton.addEventListener("click", async () => {
+  const user = currentGenieUser();
+
+  if (!user || !window.GenieRevenueCat) {
+    genieSubscriptionMessage.textContent =
+      "Kupovina je dostupna samo u Genie Android aplikaciji.";
+    return;
+  }
+
+  geniePurchaseButton.disabled = true;
+  genieSubscriptionMessage.textContent = "Pokrećem kupovinu...";
+
+  try {
+    const purchased =
+      await window.GenieRevenueCat.purchaseAnnual(user.uid);
+
+    if (purchased) {
+      genieSubscriptionMessage.textContent =
+        "Kupovina je uspešno završena.";
+
+      window.location.reload();
+    }
+  } catch (error) {
+    genieSubscriptionMessage.textContent =
+      error.message || "Kupovina nije uspela.";
+  } finally {
+    geniePurchaseButton.disabled = false;
+  }
+});
+    
     function selectRole(role) {
       selectedRole = role;
 
