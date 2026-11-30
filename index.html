@@ -699,11 +699,12 @@ geniePurchaseButton.addEventListener("click", async () => {
     }
 
     function hideConnectionPanels() {
-      workerPanel.hidden = true;
-      employerPanel.hidden = true;
-      logoutButton.hidden = true;
-      stopConnectionListeners();
-    }
+  workerPanel.hidden = true;
+  employerPanel.hidden = true;
+  logoutButton.hidden = true;
+  genieSubscriptionPanel.hidden = true;
+  stopConnectionListeners();
+}
 
     function renderError(container, text) {
       container.replaceChildren();
