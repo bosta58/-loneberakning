@@ -87,7 +87,27 @@ export async function getOrCreateGenieTrial() {
     active: Date.now() < endsAt.getTime()
   };
 }
+/* -----------------------------------------
+   GENIE – PROVERA PRAVA PRISTUPA
+----------------------------------------- */
 
+export async function hasGenieAccess(user) {
+  const trial = await getOrCreateGenieTrial();
+
+  // Aktivni probni period daje pristup.
+  if (trial.active) {
+    return true;
+  }
+
+  // Ako je probni period istekao, proveri Genie Pro.
+  if (!user?.uid || !window.GenieRevenueCat) {
+    return false;
+  }
+
+  await window.GenieRevenueCat.identify(user.uid);
+
+  return await window.GenieRevenueCat.hasActivePro(user.uid);
+}
 /* -----------------------------------------
    KRAJ PROBNOG PERIODA
 ----------------------------------------- */
