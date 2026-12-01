@@ -2481,7 +2481,7 @@ watchGenieAuth((user) => {
 <script type="module">
 import {
   watchGenieAuth,
-  getOrCreateGenieTrial
+  hasGenieAccess
 } from "./genie-firebase.js";
 
 watchGenieAuth(async (user) => {
@@ -2491,12 +2491,12 @@ watchGenieAuth(async (user) => {
   }
 
   try {
-    const trial = await getOrCreateGenieTrial();
+    const hasAccess = await hasGenieAccess(user);
 
-    if (!trial.active) {
-      window.location.replace("./index.html");
-      return;
-    }
+if (!hasAccess) {
+  window.location.replace("./index.html");
+  return;
+}
 
     document.body.style.visibility = "visible";
 
