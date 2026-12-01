@@ -3050,7 +3050,7 @@ import {
   watchEmployerSalaryRecords,
   watchGenieAuth,
   getCurrentGenieProfile,
-  getOrCreateGenieTrial
+  hasGenieAccess
 } from "./genie-firebase.js";
 
 import {
@@ -3123,14 +3123,14 @@ watchGenieAuth(async (user) => {
       return;
     }
 
-    const trial = await getOrCreateGenieTrial();
+    const hasAccess = await hasGenieAccess(user);
 
     if (currentCheck !== authCheckId) return;
 
-    if (!trial.active) {
-      window.location.replace("./index.html");
-      return;
-    }
+    if (!hasAccess) {
+    window.location.replace("./index.html");
+    return;
+}
 
     // Pristup je proveren – sada pokrećemo Firebase praćenje.
     stopWatchingMessages = watchGenieMessages(
