@@ -1117,3 +1117,52 @@ export function currentGenieUser() {
 export function watchGenieAuth(callback) {
   return onAuthStateChanged(auth, callback);
 }
+
+/* -----------------------------------------
+   GENIE – BEZBEDNO BRISANJE NALOGA
+----------------------------------------- */
+
+export async function deleteGenieAccount(password) {
+  const user = requireSignedInUser();
+
+  if (!user.email) {
+    throw new Error("E-mail naloga nije dostupan.");
+  }
+
+  if (!password) {
+    throw new Error("Unesite lozinku za potvrdu.");
+  }
+
+  // Ponovna potvrda identiteta korisnika.
+  const credential = EmailAuthProvider.credential(
+    user.email,
+    password
+  );
+
+  await reauthenticateWithCredential(user, credential);
+
+  // Poziv bezbedne Firebase funkcije.
+  const functions = getFunctions(app);
+
+  const deleteAccount = httpsCallable(
+    functions,
+    "deleteGenieAccount",
+    { timeout: 300000 }
+  );
+
+  await deleteAccount();
+
+  // Odjava iz Firebase-a.
+  await signOut(auth);
+
+  // Odjava iz RevenueCat-a.
+  if (window.GenieRevenueCat) {
+    try {
+      await window.GenieRevenueCat.logout();
+    } catch (error) {
+      console.warn("RevenueCat odjava nije uspela:", error);
+    }
+  }
+
+  return true;
+}
