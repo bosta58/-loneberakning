@@ -1097,15 +1097,59 @@ message.textContent = "Uspešna prijava.";
         message.textContent = error.message || "Odjava nije uspela.";
       }
     });
+genieDeleteAccountButton.addEventListener("click", async () => {
+  const password = genieDeletePassword.value;
 
+  if (!password) {
+    genieDeleteAccountMessage.textContent =
+      "Unesite lozinku za potvrdu brisanja.";
+    return;
+  }
+
+  const confirmed = window.confirm(
+    "Da li ste sigurni da želite trajno da obrišete Genie nalog? " +
+    "Biće obrisani nalog, povezane poruke, veze i podaci o zaradi. " +
+    "Ova radnja se ne može poništiti. " +
+    "Google Play pretplatu morate posebno otkazati."
+  );
+
+  if (!confirmed) return;
+
+  genieDeleteAccountButton.disabled = true;
+  genieDeleteAccountMessage.textContent =
+    "Obrada zahteva za brisanje...";
+
+  try {
+    await deleteGenieAccount(password);
+
+    genieDeletePassword.value = "";
+
+    message.textContent =
+      "Genie nalog i povezani podaci su obrisani.";
+
+    genieDeleteAccountMessage.textContent =
+      "Brisanje naloga je uspešno završeno.";
+  } catch (error) {
+    console.error("Brisanje Genie naloga nije uspelo:", error);
+
+    genieDeleteAccountMessage.textContent =
+      error.message || "Brisanje naloga nije uspelo.";
+  } finally {
+    genieDeleteAccountButton.disabled = false;
+  }
+});
     // Prepoznaj korisnika i njegovu ulogu nakon ponovnog otvaranja Genija.
     watchGenieAuth(async (user) => {
       activeUser = user;
 
-      if (!user) {
-        hideConnectionPanels();
-        return;
-      }
+     if (!user) {
+  genieDeleteAccountPanel.hidden = true;
+  genieDeletePassword.value = "";
+  hideConnectionPanels();
+  return;
+}
+
+genieDeleteAccountPanel.hidden = false;
 
       // Registracija i prijava same prikazuju odgovarajući panel.
       if (authActionInProgress) return;
