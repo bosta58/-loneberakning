@@ -1142,7 +1142,7 @@ export async function deleteGenieAccount(password) {
   await reauthenticateWithCredential(user, credential);
 
   // Poziv bezbedne Firebase funkcije.
-  const functions = getFunctions(app);
+  const functions = getFunctions(app, "europe-west1");
 
   const deleteAccount = httpsCallable(
     functions,
