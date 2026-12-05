@@ -1,1 +1,116 @@
 
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genie – Brisanje naloga</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 18px;
+      color: #1f2937;
+      line-height: 1.6;
+      background: #f8fafc;
+    }
+    main {
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+    }
+    h1 { color: #1d4ed8; }
+    select, a.button {
+      display: inline-block;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    select {
+      width: 100%;
+      margin: 10px 0 20px;
+      border: 1px solid #cbd5e1;
+      background: white;
+    }
+    a.button {
+      background: #1d4ed8;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+    .note {
+      background: #eff6ff;
+      padding: 14px;
+      border-radius: 8px;
+    }
+    footer {
+      margin-top: 24px;
+      font-size: 14px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Genie – Brisanje naloga</h1>
+
+  <label for="language">Izaberite jezik / Välj språk / Choose language</label>
+  <select id="language" onchange="changeLanguage()">
+    <option value="sr">Srpski</option>
+    <option value="sv">Svenska</option>
+    <option value="en">English</option>
+  </select>
+
+  <section id="sr">
+    <h2>Zahtev za brisanje Genie naloga</h2>
+    <p>Korisnik može u bilo kom trenutku zatražiti brisanje svog Genie naloga i ličnih podataka povezanih sa nalogom.</p>
+    <p>Za podnošenje zahteva nije potrebno ponovo instalirati aplikaciju niti se prijaviti. Pošaljite e-mail na adresu ispod. Ako je moguće, koristite e-mail adresu povezanu sa vašim Genie nalogom.</p>
+    <p>U poruci navedite da tražite brisanje Genie naloga. Nikada ne šaljite svoju lozinku.</p>
+    <p class="note">Podaci će biti pregledani i obrisani u skladu sa važećim propisima. Podaci koji se moraju čuvati zbog zakonskih obaveza ili opravdanih razloga mogu biti zadržani u neophodnom obimu.</p>
+    <p><strong>Važno:</strong> Brisanje Genie naloga samo po sebi ne otkazuje Google Play pretplatu. Pretplatu je potrebno zasebno otkazati u Google Play nalogu.</p>
+    <a class="button" href="mailto:bstanko7@hotmail.com?subject=Zahtev%20za%20brisanje%20Genie%20naloga">Pošalji zahtev za brisanje</a>
+  </section>
+
+  <section id="sv" hidden>
+    <h2>Begäran om radering av Genie-konto</h2>
+    <p>Användaren kan när som helst begära att sitt Genie-konto och personuppgifter som är kopplade till kontot raderas.</p>
+    <p>Du behöver inte installera om appen eller logga in för att skicka en begäran. Skicka ett e-postmeddelande till adressen nedan. Använd om möjligt den e-postadress som är kopplad till ditt Genie-konto.</p>
+    <p>Skriv att du begär radering av ditt Genie-konto. Skicka aldrig ditt lösenord.</p>
+    <p class="note">Uppgifterna granskas och raderas i enlighet med gällande lagstiftning. Uppgifter som måste sparas på grund av rättsliga skyldigheter eller berättigade skäl kan behållas i nödvändig omfattning.</p>
+    <p><strong>Viktigt:</strong> Radering av Genie-kontot avslutar inte automatiskt en Google Play-prenumeration. Prenumerationen måste sägas upp separat via ditt Google Play-konto.</p>
+    <a class="button" href="mailto:bstanko7@hotmail.com?subject=Beg%C3%A4ran%20om%20radering%20av%20Genie-konto">Skicka begäran om radering</a>
+  </section>
+
+  <section id="en" hidden>
+    <h2>Request deletion of your Genie account</h2>
+    <p>Users may request deletion of their Genie account and personal data associated with the account at any time.</p>
+    <p>You do not need to reinstall the app or sign in to submit a request. Send an email to the address below. If possible, use the email address associated with your Genie account.</p>
+    <p>State that you are requesting deletion of your Genie account. Never send your password.</p>
+    <p class="note">Your data will be reviewed and deleted in accordance with applicable laws. Data that must be retained for legal obligations or legitimate reasons may be kept to the extent necessary.</p>
+    <p><strong>Important:</strong> Deleting your Genie account does not automatically cancel a Google Play subscription. You must cancel the subscription separately through your Google Play account.</p>
+    <a class="button" href="mailto:bstanko7@hotmail.com?subject=Request%20to%20delete%20Genie%20account">Send deletion request</a>
+  </section>
+
+  <footer>
+    Genie<br>
+    Contact: Bozidar Stankovic<br>
+    Email: bstanko7@hotmail.com<br>
+    Sweden
+  </footer>
+</main>
+
+<script>
+  function changeLanguage() {
+    const language = document.getElementById("language").value;
+    document.getElementById("sr").hidden = language !== "sr";
+    document.getElementById("sv").hidden = language !== "sv";
+    document.getElementById("en").hidden = language !== "en";
+    document.documentElement.lang = language;
+  }
+</script>
+</body>
+</html>
+
