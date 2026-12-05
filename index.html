@@ -331,6 +331,31 @@
         >
           Odjava
         </button>
+    <div id="genieDeleteAccountPanel" hidden>
+  <p>
+    Ako želite da obrišete svoj Genie nalog i povezane podatke,
+    unesite lozinku radi potvrde.
+  </p>
+
+  <label for="genieDeletePassword">Lozinka za potvrdu</label>
+  <input
+    type="password"
+    id="genieDeletePassword"
+    autocomplete="current-password"
+    placeholder="Unesite lozinku"
+  >
+
+  <button
+    type="button"
+    class="account-button"
+    id="genieDeleteAccountButton"
+  >
+    Trajno obriši moj nalog
+  </button>
+
+  <p id="genieDeleteAccountMessage" role="status" aria-live="polite"></p>
+</div>
+      
       </div>
 
       <section id="employerConnectionPanel" class="connection-panel" hidden>
@@ -486,8 +511,9 @@
       watchWorkerConnectionRequests,
       respondToConnectionRequest,
       watchEmployerConnections,
-      watchWorkerConnections
-} from "./genie-firebase.js?v=5";
+      watchWorkerConnections,
+      deleteGenieAccount
+    } from "./genie-firebase.js?v=6";
 
     let selectedRole = "";
     let activeUser = null;
