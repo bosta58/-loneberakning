@@ -120,8 +120,9 @@ exports.startOrGetTrial = onCall(async (request) => {
 });
 exports.deleteGenieAccount = onCall(
   {
-    secrets: [REVENUECAT_SECRET_API_KEY]
-  },
+  region: "europe-west1",
+  secrets: [REVENUECAT_SECRET_API_KEY]
+},
   async (request) => {
     if (!request.auth) {
       throw new HttpsError(
