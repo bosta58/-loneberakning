@@ -143,6 +143,18 @@ const GENIE_EXTRA_TRANSLATIONS = {
   "Kreiraj nalog": ["Skapa konto", "Create account"],
   "Odjava": ["Logga ut", "Log out"],
  "Brisanje naloga": ["Radera konto", "Account deletion"],
+   "Ako želite da obrišete svoj Genie nalog i povezane podatke, unesite lozinku radi potvrde.": [
+    "Om du vill radera ditt Genie-konto och tillhörande uppgifter anger du ditt lösenord för att bekräfta.",
+    "If you want to delete your Genie account and associated data, enter your password to confirm."
+  ],
+  "Lozinka za potvrdu": [
+    "Bekräfta med lösenord",
+    "Password confirmation"
+  ],
+  "Trajno obriši moj nalog": [
+    "Radera mitt konto permanent",
+    "Permanently delete my account"
+  ],
   "Povezivanje sa radnikom": ["Anslut till arbetstagare", "Connect to worker"],
   "Unesite e-mail adresu radnika. Radnik zatim može da prihvati ili odbije vaš zahtev.": [
     "Ange arbetstagarens e-postadress. Arbetstagaren kan sedan acceptera eller avvisa din förfrågan.",
