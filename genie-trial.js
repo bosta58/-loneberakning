@@ -1,9 +1,9 @@
 
 // Genie – sistem probnog perioda
 // Verzija 1.1
-// Probni period: tačno 60 dana
+// Probni period: tačno 14 dana
 
-export const GENIE_TRIAL_DAYS = 60;
+export const GENIE_TRIAL_DAYS = 14;
 
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 
