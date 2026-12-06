@@ -321,10 +321,12 @@ const GENIE_EXTRA_TRANSLATIONS = {
     "No active subscription was found."
   ],
 
-  "Nazad na glavnu stranicu": [
-  "Tillbaka till startsidan",
-  "Back to the main page"
-],
+ 
+    "← Nazad": [
+    "← Tillbaka",
+    "← Back"
+  ],
+
   
 };
 
