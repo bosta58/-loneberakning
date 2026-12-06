@@ -12,7 +12,7 @@ initializeApp();
 
 const db = getFirestore();
 
-const TRIAL_DAYS = 60;
+const TRIAL_DAYS = 14;
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 
 // Postojeći testni nalozi – izuzeti od probnog perioda.
