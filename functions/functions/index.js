@@ -18,7 +18,8 @@ const DAY_IN_MS = 24 * 60 * 60 * 1000;
 // Postojeći testni nalozi – izuzeti od probnog perioda.
 const EXEMPT_UIDS = [
   "r1D0EHrc1ccocp5NxxoIj6412BJ2",
-  "tdzmcSgglsZI4H66V5Bdr6HHJMu2"
+  "tdzmcSgglsZI4H66V5Bdr6HHJMu2",
+  "3nOATRgsgRRRbVnrmfJ2hheD8dX2"
 ];
 
 exports.startOrGetTrial = onCall(async (request) => {
