@@ -142,6 +142,7 @@ const GENIE_EXTRA_TRANSLATIONS = {
   "Prijava": ["Logga in", "Log in"],
   "Kreiraj nalog": ["Skapa konto", "Create account"],
   "Odjava": ["Logga ut", "Log out"],
+ "Brisanje naloga": ["Radera konto", "Account deletion"],
   "Povezivanje sa radnikom": ["Anslut till arbetstagare", "Connect to worker"],
   "Unesite e-mail adresu radnika. Radnik zatim može da prihvati ili odbije vaš zahtev.": [
     "Ange arbetstagarens e-postadress. Arbetstagaren kan sedan acceptera eller avvisa din förfrågan.",
