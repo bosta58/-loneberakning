@@ -219,7 +219,9 @@
 
     .employer-button { margin-top: 10px; }
 
-   
+   .account-deletion-link {
+  text-decoration: none;
+}
 
     .footer {
       text-align: center;
@@ -327,35 +329,7 @@
         >
           Odjava
         </button>
-<p>
-  <a href="https://bosta58.github.io/-loneberakning/delete-account.html">
-  Brisanje naloga
-</a>
-</p>
-        
-    <div id="genieDeleteAccountPanel" hidden>
-  <p>
-    Ako želite da obrišete svoj Genie nalog i povezane podatke, unesite lozinku radi potvrde.
-  </p>
 
-  <label for="genieDeletePassword">Lozinka za potvrdu</label>
-  <input
-    type="password"
-    id="genieDeletePassword"
-    autocomplete="current-password"
-    placeholder="Unesite lozinku"
-  >
-
-  <button
-    type="button"
-    class="account-button"
-    id="genieDeleteAccountButton"
-  >
-    Trajno obriši moj nalog
-  </button>
-
-  <p id="genieDeleteAccountMessage" role="status" aria-live="polite"></p>
-</div>
     
       </div>
 
@@ -479,6 +453,40 @@
     Uputstvo za korišćenje
   </span>
 </button>
+     <a
+  href="https://bosta58.github.io/-loneberakning/delete-account.html"
+  class="menu-button employer-button account-deletion-link"
+>
+  <span class="menu-symbol">🗑️</span>
+  <span class="menu-text">Brisanje naloga</span>
+</a>
+
+<div id="genieDeleteAccountPanel" class="connection-panel" hidden>
+  <p>
+    Ako želite da obrišete svoj Genie nalog i povezane podatke, unesite lozinku radi potvrde.
+  </p>
+
+  <label for="genieDeletePassword">Lozinka za potvrdu</label>
+  <input
+    type="password"
+    id="genieDeletePassword"
+    autocomplete="current-password"
+    placeholder="Unesite lozinku"
+  >
+
+  <button
+    type="button"
+    class="account-button"
+    id="genieDeleteAccountButton"
+  >
+    Trajno obriši moj nalog
+  </button>
+
+  <p id="genieDeleteAccountMessage" role="status" aria-live="polite"></p>
+</div>
+
+<div class="footer">Genie</div>
+      
       <div class="footer">Genie</div>
     </div>
   </div>
