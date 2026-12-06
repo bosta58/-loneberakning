@@ -319,7 +319,7 @@ const GENIE_EXTRA_TRANSLATIONS = {
   "Nije pronađena aktivna pretplata.": [
     "Ingen aktiv prenumeration hittades.",
     "No active subscription was found."
-  ]
+  ],
 
   "Nazad na glavnu stranicu": [
   "Tillbaka till startsidan",
