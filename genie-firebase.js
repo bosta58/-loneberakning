@@ -50,7 +50,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 /* -----------------------------------------
-   GENIE – PROBNI PERIOD OD 60 DANA
+   GENIE – PROBNI PERIOD OD 14 DANA
 ----------------------------------------- */
 
 export async function getOrCreateGenieTrial() {
@@ -85,7 +85,7 @@ export async function getOrCreateGenieTrial() {
 
   const startedAt = trialData.startedAt.toDate();
   const endsAt = new Date(
-    startedAt.getTime() + 60 * 24 * 60 * 60 * 1000
+    startedAt.getTime() + 14 * 24 * 60 * 60 * 1000
   );
 
   return {
