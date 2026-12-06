@@ -55,7 +55,20 @@ const db = getFirestore(app);
 
 export async function getOrCreateGenieTrial() {
   const user = requireSignedInUser();
+  // Testni nalozi imaju neograničen pristup tokom razvoja.
+  const GENIE_TEST_UIDS = [
+    "r1D0EHrc1ccocp5NxxoIj6412BJ2",
+    "tdzmcSgglsZI4H66V5Bdr6HHJMu2",
+    "3nOATRgsgRRRbVnrmfJ2hheD8dX2"
+  ];
 
+  if (GENIE_TEST_UIDS.includes(user.uid)) {
+    return {
+      startedAt: null,
+      endsAt: null,
+      active: true
+    };
+  }
   const trialRef = doc(db, "trials", user.uid);
   let trialSnap = await getDoc(trialRef);
 
