@@ -102,14 +102,30 @@
   </footer>
 </main>
 
-<script>
+<script type="module">
+  import {
+    getGenieLanguage,
+    setGenieLanguage
+  } from "./genie-language.js";
+
   function changeLanguage() {
     const language = document.getElementById("language").value;
+
+    setGenieLanguage(language);
+
     document.getElementById("sr").hidden = language !== "sr";
     document.getElementById("sv").hidden = language !== "sv";
     document.getElementById("en").hidden = language !== "en";
+
     document.documentElement.lang = language;
   }
+
+  window.changeLanguage = changeLanguage;
+
+  const languageSelect = document.getElementById("language");
+
+  languageSelect.value = getGenieLanguage();
+  changeLanguage();
 </script>
 </body>
 </html>
