@@ -320,6 +320,11 @@ const GENIE_EXTRA_TRANSLATIONS = {
     "Ingen aktiv prenumeration hittades.",
     "No active subscription was found."
   ]
+
+  "Nazad": [
+  "Tillbaka",
+  "Back"
+],
   
 };
 
