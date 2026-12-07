@@ -923,7 +923,17 @@ const employeeRecords = records.filter(function(record) {
           holiday: hours.holidayHours || 0,
           holidayOvertime: hours.holidayOvertimeHours || 0
         },
-
+        rates: {
+  regular: rates.regularRate ?? null,
+  regularOvertime: rates.regularOvertimeRate ?? null,
+  night: rates.nightRate ?? null,
+  nightOvertime: rates.nightOvertimeRate ?? null,
+  weekend: rates.weekendRate ?? null,
+  weekendOvertime: rates.weekendOvertimeRate ?? null,
+  holiday: rates.holidayRate ?? null,
+  holidayOvertime: rates.holidayOvertimeRate ?? null
+},
+        
         calculation: calculation,
 
         periodStart: record.periodStart || "",
