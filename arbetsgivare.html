@@ -2243,131 +2243,95 @@ const employeeRecords = records.filter(function(record) {
      TIMLÖN
   ========================================== */
 
-  function renderTimlon(
-    data,
-    container
-  ) {
+  function renderTimlon(data, container) {
 
-    const hours =
-      data.hours || {};
+  const hours = data.hours || {};
+  const rates = data.rates || {};
+  const calculation = data.calculation || {};
 
-    const calculation =
-      data.calculation || {};
+  addInfoRow(
+    container,
+    t("period"),
+    formatPeriod(data.periodStart, data.periodEnd)
+  );
 
-    addInfoRow(
-      container,
-      t("period"),
-      formatPeriod(
-        data.periodStart,
-        data.periodEnd
-      )
-    );
-
-    addInfoRow(
-      container,
-      t("regularHours"),
-      hours.regular !== undefined
-        ? hours.regular
-        : 0
-    );
+  function addHourlyRow(label, h, r, amount) {
+    const hoursText = Number(h || 0).toFixed(2) + " h";
+    const rateText = r !== null && r !== undefined
+      ? Number(r).toFixed(2) + " kr"
+      : "—";
+    const amountText = amount !== null && amount !== undefined
+      ? Number(amount).toFixed(2) + " kr"
+      : "—";
 
     addInfoRow(
       container,
-      t("overtime"),
-      hours.regularOvertime !== undefined
-        ? hours.regularOvertime
-        : 0
+      label,
+      hoursText + " × " + rateText + " = " + amountText
     );
-
-    addInfoRow(
-      container,
-      t("night"),
-      hours.night !== undefined
-        ? hours.night
-        : 0
-    );
-
-    addInfoRow(
-      container,
-      t("nightOvertime"),
-      hours.nightOvertime !== undefined
-        ? hours.nightOvertime
-        : 0
-    );
-
-    addInfoRow(
-      container,
-      t("weekend"),
-      hours.weekend !== undefined
-        ? hours.weekend
-        : 0
-    );
-
-    addInfoRow(
-      container,
-      t("weekendOvertime"),
-      hours.weekendOvertime !== undefined
-        ? hours.weekendOvertime
-        : 0
-    );
-
-    addInfoRow(
-      container,
-      t("holiday"),
-      hours.holiday !== undefined
-        ? hours.holiday
-        : 0
-    );
-
-    addInfoRow(
-      container,
-      t("holidayOvertime"),
-      hours.holidayOvertime !== undefined
-        ? hours.holidayOvertime
-        : 0
-    );
-
-    addInfoRow(
-      container,
-      t("vacationPay"),
-      calculation.vacationPay !== undefined
-        ? Number(
-            calculation.vacationPay
-          ).toFixed(2) + " kr"
-        : "-"
-    );
-
-    addInfoRow(
-      container,
-      t("grossSalary"),
-      calculation.grossSalary !== undefined
-        ? Number(
-            calculation.grossSalary
-          ).toFixed(2) + " kr"
-        : "-"
-    );
-
-    addInfoRow(
-      container,
-      t("tax"),
-      calculation.taxAmount !== undefined
-        ? Number(
-            calculation.taxAmount
-          ).toFixed(2) + " kr"
-        : "-"
-    );
-
-    addInfoRow(
-      container,
-      t("netSalary"),
-      calculation.netSalary !== undefined
-        ? Number(
-            calculation.netSalary
-          ).toFixed(2) + " kr"
-        : "-"
-    );
-
   }
+
+  addHourlyRow(t("regularHours"), hours.regular, rates.regular, calculation.regularPay);
+  addHourlyRow(t("overtime"), hours.regularOvertime, rates.regularOvertime, calculation.regularOvertimePay);
+  addHourlyRow(t("night"), hours.night, rates.night, calculation.nightPay);
+  addHourlyRow(t("nightOvertime"), hours.nightOvertime, rates.nightOvertime, calculation.nightOvertimePay);
+  addHourlyRow(t("weekend"), hours.weekend, rates.weekend, calculation.weekendPay);
+  addHourlyRow(t("weekendOvertime"), hours.weekendOvertime, rates.weekendOvertime, calculation.weekendOvertimePay);
+  addHourlyRow(t("holiday"), hours.holiday, rates.holiday, calculation.holidayPay);
+  addHourlyRow(t("holidayOvertime"), hours.holidayOvertime, rates.holidayOvertime, calculation.holidayOvertimePay);
+
+  const totalHoursPay = [
+    calculation.regularPay,
+    calculation.regularOvertimePay,
+    calculation.nightPay,
+    calculation.nightOvertimePay,
+    calculation.weekendPay,
+    calculation.weekendOvertimePay,
+    calculation.holidayPay,
+    calculation.holidayOvertimePay
+  ].reduce(function(total, value) {
+    return total + Number(value || 0);
+  }, 0);
+
+  addInfoRow(
+    container,
+    "Totalt för arbetade timmar",
+    totalHoursPay.toFixed(2) + " kr"
+  );
+
+  addInfoRow(
+    container,
+    t("vacationPay"),
+    calculation.vacationPay !== undefined
+      ? Number(calculation.vacationPay).toFixed(2) + " kr"
+      : "-"
+  );
+
+  addInfoRow(
+    container,
+    t("grossSalary"),
+    calculation.grossSalary !== undefined
+      ? Number(calculation.grossSalary).toFixed(2) + " kr"
+      : "-"
+  );
+
+  addInfoRow(
+    container,
+    t("tax"),
+    calculation.taxAmount !== undefined
+      ? Number(calculation.taxAmount).toFixed(2) + " kr"
+      : "-"
+  );
+
+  addInfoRow(
+    container,
+    t("netSalary"),
+    calculation.netSalary !== undefined
+      ? Number(calculation.netSalary).toFixed(2) + " kr"
+      : "-"
+  );
+
+}
 
 
   /* ==========================================
